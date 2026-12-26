@@ -897,7 +897,7 @@ const CASOS = [
     leve:{ nivel:4, t:'Palpitaciones que ya pasaron', esp:['Cardiología','Clínica médica'], txt:'Si fueron cortas y ya pasaron, pedí un turno con cardiología o clínica médica para hacerte un electrocardiograma. Evitá el café y las bebidas energizantes mientras tanto.' } },
 
   { id:'aire', cat:'corazon', chip:'Me falta el aire', esp:'Clínica médica',
-    kw:{ f:['me falta el aire','falta de aire','me cuesta respirar','dificultad para respirar','me agito','me ahogo al','silbido en el pecho','asma','broncoespasmo','me silba el pecho','disnea','no me entra el aire','respiro mal','tos con sangre','escupo sangre','toso sangre','sangre cuando toso'], d:['agitad','respirar','puf','inhalador','ahogo'] },
+    kw:{ f:['me falta el aire','falta de aire','me cuesta respirar','le cuesta respirar','le falta el aire','me quedo sin aire','se queda sin aire','no le entra el aire','cuesta respirar','cuesta mucho respirar','me cuesta mucho respirar','dificultad para respirar','me agito','me ahogo al','silbido en el pecho','asma','broncoespasmo','me silba el pecho','disnea','no me entra el aire','respiro mal','tos con sangre','escupo sangre','toso sangre','sangre cuando toso'], d:['agitad','respirar','puf','inhalador','ahogo'] },
     senales:[
       { s:'No podés hablar de corrido o tenés los labios o las uñas morados', n:1, t:'Dificultad respiratoria grave', txt:'Llamá al 107 ya. Sentate erguido y, si tenés inhalador indicado, usalo.' },
       { s:'Viene con dolor en el pecho o empezó de golpe', n:1, t:'Falta de aire súbita o con dolor de pecho', txt:'Puede ser del corazón o de los pulmones. Llamá al 107 o andá a la guardia más cercana ya.' },
@@ -1235,12 +1235,49 @@ const NOMBRE_NIVEL = {1:'Rojo',2:'Naranja',3:'Amarillo',4:'Verde',5:'Azul'};
 /* Señales de emergencia que se detectan en cualquier parte del texto. */
 const CRISIS = ['suicid','matarme','me quiero matar','me voy a matar','quiero morir','me quiero morir','no quiero vivir','no quiero seguir viviendo','quitarme la vida','terminar con todo','hacerme dano','lastimarme','autolesion'];
 const EMERG = [
-  { kw:['no puedo respirar','no puede respirar','no respira','me ahogo','se ahoga','me estoy ahogando','se esta ahogando','atragant','se ahogo en la pileta','casi se ahoga','se cayo a la pileta'], t:'Dificultad grave para respirar', txt:'Llamá al 107 ya y seguí las indicaciones de quien te atienda.', esp:'Clínica médica' },
+  { salvo:['por la nariz','nariz tapada','tengo la nariz'], kw:['no puedo respirar','no puede respirar','no respira','me ahogo','se ahoga','me estoy ahogando','se esta ahogando','atragant','se ahogo en la pileta','casi se ahoga','se cayo a la pileta'], t:'Dificultad grave para respirar', txt:'Llamá al 107 ya y seguí las indicaciones de quien te atienda.', esp:'Clínica médica' },
   { kw:['inconsciente','perdio el conocimiento','no reacciona','no se despierta','convuls'], t:'Pérdida de conciencia o convulsión', txt:'Llamá al 107 ya. Poné a la persona de costado y no le des nada por la boca.', esp:'Clínica médica' },
   { kw:['acv','derrame cerebral','cara torcida','se le torcio la cara','boca torcida','no puedo hablar','no puede hablar','habla raro','paralis','paraliz','no puedo mover el brazo','no puede mover el brazo'], t:'Posible ACV', txt:'Llamá al 107 ya y anotá la hora en que empezó: en un ACV cada minuto cuenta.', esp:'Clínica médica' },
   { kw:['sobredosis','envenen','veneno','pastillas de mas','tome lavandina','tomo lavandina','trago lavandina','se tomo las pastillas','se tomo unas pastillas','se tomo los remedios','se tomo un frasco','tomo veneno para'], t:'Posible intoxicación', txt:'Llamá al 107 ya. No provoques el vómito y, si podés, tené a mano el envase de lo que tomó.', esp:'Clínica médica' },
   { kw:['accidente de auto','accidente de moto','accidente de transito','choque','me chocaron','lo chocaron','atropell','apunal','acuchill','disparo','balazo','baleado'], t:'Accidente o lesión grave', txt:'Llamá al 107 o al 911 ya. Si alguien se golpeó la cabeza, el cuello o la espalda, no lo muevas.', esp:'Traumatología' },
-  { kw:['sangra mucho','sangra muchisimo','hemorragia','no para de sangrar','perdi mucha sangre','pierde mucha sangre'], t:'Sangrado abundante', txt:'Apretá fuerte la herida con una tela limpia, sin soltar, y llamá al 107.', esp:'Cirugía' }
+  { kw:['sangra mucho','sangra muchisimo','hemorragia','no para de sangrar','perdi mucha sangre','pierde mucha sangre'], t:'Sangrado abundante', txt:'Apretá fuerte la herida con una tela limpia, sin soltar, y llamá al 107.', esp:'Cirugía' },
+  /* Combinaciones: si la persona ya contó la señal de alarma, no la hacemos marcar de nuevo. */
+  { kw:['se me cierra la garganta','se le cierra la garganta','se me hincho la lengua','se le hincho la lengua','lengua hinchada','labios hinchados','se me hinchan los labios','se le hinchan los labios','se me hincharon los labios','se le hincharon los labios','anafilaxia','shock anafilactico','edema de glotis'],
+    t:'Posible reacción alérgica grave', txt:'Llamá al 107 ya. Si tenés una lapicera de adrenalina indicada por tu médico, usala. No te quedes solo.', esp:'Clínica médica' },
+  { all:[['me cuesta respirar','le cuesta respirar','cuesta respirar','me falta el aire','le falta el aire','falta de aire','no me entra el aire','no le entra el aire','dificultad para respirar','respiro mal','respira mal','me quedo sin aire','sin aire','me ahogo','se ahoga'],['hinch','alergi','abeja','avispa','me pico','le pico','picadura','mani','comi','remedio','antibiotico','inyeccion','ronchas']],
+    t:'Reacción alérgica con dificultad para respirar', txt:'Llamá al 107 ya. Si tenés una lapicera de adrenalina indicada por tu médico, usala.', esp:'Clínica médica' },
+  { all:[['me cuesta respirar','le cuesta respirar','cuesta respirar','cuesta mucho respirar','me falta el aire','le falta el aire','falta de aire','no me entra el aire','no le entra el aire','dificultad para respirar','respiro mal','respira mal','me quedo sin aire','sin aire','me ahogo','se ahoga','me agito'],['al hablar','hablar de corrido','no puedo terminar las frases','no puede terminar las frases','de golpe','de repente','derepente']],
+    t:'Dificultad para respirar con signos de alarma', txt:'Llamá al 107 ya. Sentate inclinado hacia adelante y, si tenés un inhalador indicado, usalo mientras esperás.', esp:'Clínica médica' },
+  { all:[['garganta'],['hinch'],['mani','comer','respirar','aire','alergi','remedio','comi','picadura','labio','lengua']],
+    t:'Posible reacción alérgica grave', txt:'Llamá al 107 ya. Si tenés una lapicera de adrenalina indicada por tu médico, usala.', esp:'Clínica médica' },
+  { salvo:['moreton','golpe','pierna','rodilla','uña','una del pie','tobillo','ojo morado','dedo'], all:[['morad','azul'],['labio','cara','bebe','nene','nena','hijo','hija','esta','se puso','se pone','se esta poniendo']],
+    t:'Posible falta de oxígeno', txt:'Llamá al 107 ya. Si respira, dejalo semisentado y aflojale la ropa.', esp:'Clínica médica' },
+  { all:[['brazo izquierdo','mandibula','quijada','espalda alta','entre los omoplatos'],['sudor frio','sudando frio','transpirando frio','transpiro frio','sudor','sudando','transpir','me falta el aire','falta de aire','nausea']],
+    t:'Posible emergencia cardiovascular', txt:'Llamá al 107 ya. No manejes vos. Si no sos alérgico y te lo indican, masticá una aspirina mientras esperás.', esp:'Cardiología' },
+  { all:[['palpitacion','taquicardia','me late','le late','corazon acelerado','corazon a mil','arritmia'],['desmay','me desvaneci','se desvanecio','perdi el conocimiento','me fui']],
+    t:'Palpitaciones con desmayo', txt:'Llamá al 107 o andá a la guardia más cercana ya. Que alguien te acompañe.', esp:'Cardiología' },
+  { kw:['medio cuerpo','mitad del cuerpo','la mitad de la cara','mitad de la cara','un lado del cuerpo','un costado del cuerpo','lengua trabada','se le traba la lengua','no me salen las palabras','no le salen las palabras','arrastra las palabras','me cuesta hablar','le cuesta hablar','no puedo levantar el brazo de golpe'],
+    t:'Posible ACV', txt:'Llamá al 107 ya y anotá la hora en que empezó: en un ACV cada minuto cuenta.', esp:'Clínica médica' },
+  { all:[['veo doble','vision doble','perdi la vista','no veo de un ojo','perdi la fuerza','perdio la fuerza','no siento el brazo','no siento la pierna','no siento la mano','no puedo mover la pierna','se me cayo la cara'],['de golpe','de repente','derepente','de un momento a otro','recien empezo']],
+    t:'Posible ACV', txt:'Llamá al 107 ya y anotá la hora en que empezó: en un ACV cada minuto cuenta.', esp:'Clínica médica' },
+  { kw:['peor dolor de cabeza','dolor de cabeza explosivo','me va a explotar la cabeza de golpe','como un latigazo en la cabeza'],
+    t:'Dolor de cabeza súbito y muy fuerte', txt:'Un dolor de cabeza que empieza de golpe y es el peor de tu vida se evalúa ya. Llamá al 107 o andá a la guardia más cercana.', esp:'Clínica médica' },
+  { all:[['cabeza'],['explosiv','como nunca','el peor','el mas fuerte de mi vida']],
+    t:'Dolor de cabeza súbito y muy fuerte', txt:'Un dolor de cabeza que empieza de golpe y es el peor de tu vida se evalúa ya. Llamá al 107 o andá a la guardia más cercana.', esp:'Clínica médica' },
+  { kw:['no responde','se cayo redondo','cayo redondo','se sacudia','se sacude','le agarro un ataque','ataque de epilepsia','ataque epileptico','crisis epileptica','tiene los ojos en blanco','puso los ojos en blanco'],
+    t:'Pérdida de conciencia o convulsión', txt:'Llamá al 107 ya. Poné a la persona de costado, no le pongas nada en la boca y quedate a su lado.', esp:'Clínica médica' },
+  { n:2, salvo:['me voy a desmayar','casi me desmayo','como si me fuera a desmayar'], kw:['me desmaye','se desmayo','me desvaneci','se desvanecio','tuve un desmayo','tuvo un desmayo','me dio un desmayo','le dio un desmayo','me desmayo'],
+    t:'Desmayo', txt:'Un desmayo, aunque te recuperes, se evalúa hoy en una guardia. Acostate con las piernas en alto y no manejes. Si no responde o no se recupera, llamá al 107.', esp:'Clínica médica' },
+  { n:2, kw:['vomito sangre','vomite sangre','vomita sangre','vomitando sangre','vomitos con sangre','vomitos de sangre','caca negra','materia fecal negra','heces negras'],
+    t:'Posible sangrado digestivo', txt:'Andá a una guardia ahora y no comas nada. Si te mareás mucho o te desmayás, llamá al 107.', esp:'Clínica médica' },
+  { n:2, kw:['escupo sangre','escupe sangre','toso sangre','tose sangre','tos con sangre','sangre cuando toso','sangre al toser'],
+    t:'Tos con sangre', txt:'Andá a una guardia ahora. Si es mucha sangre o te falta el aire, llamá al 107.', esp:'Clínica médica' },
+  { n:2, salvo:['nariz','encia','encias','boca','dientes','herida','me corte'], all:[['embaraz'],['sangr','perdida de sangre','pierdo sangre']],
+    t:'Sangrado en el embarazo', txt:'Andá ahora a tu maternidad o a una guardia con obstetricia. Si es mucho sangrado o te mareás, llamá al 107.', esp:'Clínica médica' },
+  { n:2, kw:['se le hunden las costillas','se le hunde el pecho al respirar','le hunde las costillas'],
+    t:'Un chico con dificultad para respirar', txt:'Andá ahora a una guardia con pediatría. Si se pone morado o hace pausas al respirar, llamá al 107.', esp:'Pediatría' },
+  { n:2, all:[['alacran','escorpion'],['hijo','hija','nene','nena','bebe','bebito','bebita','nino','nina','chiquito','chiquita','mi peque','sobrino','sobrina','nieto','nieta']],
+    t:'Picadura de alacrán en un chico', txt:'Andá ahora a una guardia con pediatría: en chicos puede necesitar antídoto. Lavá la zona, poné frío y, si podés, llevá el alacrán en un frasco cerrado.', esp:'Pediatría' },
 ];
 
 /* ---------- Entender lo que escribe la persona ---------- */
@@ -1261,11 +1298,14 @@ function aparece(tk, frase){
   return false;
 }
 const algunaEn = (tk, lista) => lista.some(k=>aparece(tk,k));
+/* Una regla de emergencia se cumple con alguna frase (kw) o con una de cada grupo (all), salvo que aparezca una excepción. */
+const contiene = (tk, lista) => { const t=' '+tk.join(' ')+' '; return lista.some(k=>t.includes(' '+tokens(k).join(' '))); };   /* sin mirar negaciones */
+const esEmergencia = (tk, e) => !(e.salvo && contiene(tk, e.salvo)) && ((e.kw && algunaEn(tk, e.kw)) || (e.all && e.all.every(g=>algunaEn(tk, g))));
 /* Devuelve emergencia/crisis o los casos posibles ordenados por puntaje. */
 function analizar(txt){
   const tk = tokens(txt);
   if(algunaEn(tk, CRISIS)) return { crisis:true, candidatos:[] };
-  const em = EMERG.find(e=>algunaEn(tk, e.kw));
+  const em = EMERG.find(e=>esEmergencia(tk, e));
   if(em) return { emergencia:em, candidatos:[] };
   const candidatos = CASOS.map(c=>{
     if(c.need && !c.need.every(g=>algunaEn(tk,g))) return { c, p:0, f:0 };
@@ -1595,7 +1635,7 @@ function pantalla1(opciones){
     st.texto=txt;
     const a=analizar(txt);
     if(a.crisis) return pantallaCrisis();
-    if(a.emergencia){ st.caso=null; st.marcadas=[]; st.emerg=a.emergencia; step(4); return renderGrave({nivel:1, t:a.emergencia.t, txt:a.emergencia.txt, esp:a.emergencia.esp}); }
+    if(a.emergencia){ st.caso=null; st.marcadas=[]; st.emerg=a.emergencia; step(4); return renderGrave({nivel:a.emergencia.n||1, t:a.emergencia.t, txt:a.emergencia.txt, esp:a.emergencia.esp}); }
     if(!a.candidatos.length){ e1.innerHTML='No pudimos reconocer el síntoma. Elegí el ejemplo más parecido. Si sentís que es grave, no esperes: andá a una guardia o llamá al <a href="tel:107">107</a>.'; return; }
     if(!a.seguro) return pantalla1(a.candidatos.slice(0,3).map(x=>x.c));
     st.caso=a.candidatos[0].c; empezarCaso();
@@ -1992,7 +2032,7 @@ document.querySelectorAll('[data-tab="pro"]').forEach(a=>a.addEventListener('cli
     mostrarTriage(); seguir();
   }
   function emergencia(em){
-    Object.assign(cb, { caso:null, grave:true, extra:0, stage:'resultado', crisis:false, r:{ nivel:1, t:em.t, txt:em.txt, esp:em.esp } });
+    Object.assign(cb, { caso:null, grave:true, extra:0, stage:'resultado', crisis:false, r:{ nivel:em.n||1, t:em.t, txt:em.txt, esp:em.esp } });
     mostrarTriage(); seguir();
   }
   function crisis(){
